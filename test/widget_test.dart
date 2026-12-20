@@ -10,7 +10,7 @@ void main() {
     await tester.pumpWidget(const ShopsApp());
 
     expect(find.text('دليل محلات المنطقة'), findsOneWidget);
-    expect(find.text('عدد المحلات: ' + shops.length.toString()), findsOneWidget);
+    expect(find.text('عدد المحلات: ${shops.length}'), findsOneWidget);
     expect(find.text('زومبا جيم'), findsOneWidget);
   });
 
