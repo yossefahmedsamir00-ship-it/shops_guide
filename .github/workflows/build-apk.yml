@@ -44,7 +44,8 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload APK
+      - name: Upload APK (optional Actions artifact)
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: shops-guide-apk
