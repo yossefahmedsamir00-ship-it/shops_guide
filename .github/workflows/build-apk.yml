@@ -64,7 +64,7 @@ jobs:
         run: flutter pub get
 
       - name: Generate launcher icons
-        run: dart run flutter_launcher_icons
+        run: dart run flutter_launcher_icons -f tool/icons/ios.yaml -f tool/icons/macos.yaml -f tool/icons/windows.yaml -f tool/icons/android.yaml
 
       - name: Analyze
         run: flutter analyze
