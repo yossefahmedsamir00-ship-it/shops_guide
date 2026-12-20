@@ -1,9 +1,8 @@
 name: build-apk
 
-# بيشتغل لوحده مع كل push على main، وينفع تشغله بإيدك من صفحة Actions
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feature/expanded-local-guide ]
   workflow_dispatch:
 
 permissions:
@@ -29,8 +28,7 @@ jobs:
           channel: 'stable'
           cache: true
 
-      # بنعمل مجلد android هنا على السيرفر، مش محتاجين نرفعه على الريبو
-      - name: Create android folder
+      - name: Create Android folder
         run: |
           flutter create --platforms=android --org com.apexstudio --project-name shops_guide .
           sed -i 's/android:label="shops_guide"/android:label="دليل المحلات"/' android/app/src/main/AndroidManifest.xml
@@ -38,24 +36,29 @@ jobs:
       - name: Get packages
         run: flutter pub get
 
+      - name: Generate launcher icons
+        run: dart run flutter_launcher_icons
+
       - name: Analyze
         run: flutter analyze
+
+      - name: Test
+        run: flutter test
 
       - name: Build APK
         run: flutter build apk --release
 
-      - name: Upload APK (optional Actions artifact)
-        continue-on-error: true
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: shops-guide-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
-      # ده اللي بيخلي ملف الـ APK ينزل في صفحة Releases من غير ما تدخل على Actions
       - name: Attach APK to release
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: دليل المحلات v1.0.0
-          body: APK جاهز للتركيب على تليفون أندرويد.
+          tag_name: v1.1.0
+          name: دليل المحلات v1.1.0
+          body: نسخة موسعة من دليل المحلات مع البحث بالوصف والأقسام والصور المتاحة.
           files: build/app/outputs/flutter-apk/app-release.apk
