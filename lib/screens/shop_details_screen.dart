@@ -114,7 +114,7 @@ class ShopDetailsScreen extends StatelessWidget {
                                 size: 18,
                               ),
                               const SizedBox(width: 4),
-                              Text(shop.rating.toString() + ' من 5'),
+                              Text('${shop.rating} من 5'),
                             ],
                           ),
                         ],
@@ -167,7 +167,7 @@ class ShopDetailsScreen extends StatelessWidget {
                   _buildInfoRow(
                     Icons.map,
                     'الموقع على الخريطة',
-                    shop.lat.toString() + ', ' + shop.lng.toString(),
+                    '${shop.lat}, ${shop.lng}',
                   ),
                 ],
                 if (shop.phone.isNotEmpty) ...[
