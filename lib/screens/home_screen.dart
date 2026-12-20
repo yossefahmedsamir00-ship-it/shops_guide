@@ -108,6 +108,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final words = normalizedQuery
         .split(' ')
+        .map((String word) =>
+            word.startsWith('و') && word.length > 3 ? word.substring(1) : word)
         .where((String word) => word.length > 1 && !_stopWords.contains(word))
         .toList();
 
