@@ -684,7 +684,8 @@ const List<Shop> shops = [
     address: 'تقاطع شارع نصر الثورة مع شارع الملك فيصل، العمرانية، الجيزة', phone: '0237812728',
     hours: '١١ صباحًا إلى ١١ مساءً حسب بيانات الخرائط',
     rating: 4.0, description: 'متجر متعدد الأقسام للملابس ومستلزمات المنزل.',
-    keywords: ['ملابس', 'أدوات منزلية', 'مستلزمات البيت', 'مفروشات', 'تسوق'],\n    sourceUrl: 'https://www.google.com/maps/search/?api=1&query=El+Tawheed+El+Nour+Faisal+Giza'),
+    keywords: ['ملابس', 'أدوات منزلية', 'مستلزمات البيت', 'مفروشات', 'تسوق'],
+    sourceUrl: 'https://www.google.com/maps/search/?api=1&query=El+Tawheed+El+Nour+Faisal+Giza'),
 
 ];
 
