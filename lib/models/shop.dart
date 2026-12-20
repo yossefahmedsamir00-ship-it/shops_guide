@@ -1,6 +1,4 @@
-// الكلاس ده بيمثل محل واحد.
-// كل محل ليه اسم وقسم وعنوان وتليفون ومواعيد وتقييم،
-// وكمان مكانه على الخريطة (خط العرض وخط الطول) لو معانا.
+// الكلاس ده بيمثل محل واحد وبيانات ظهوره في الدليل.
 class Shop {
   final String name;
   final String category;
@@ -8,11 +6,15 @@ class Shop {
   final String phone;
   final String hours;
   final double rating;
-
-  // إحداثيات المحل. ممكن تكون null لو مش عارفين مكانه بالظبط،
-  // وساعتها بنعتمد على العنوان المكتوب بس.
   final double? lat;
   final double? lng;
+
+  // بيانات إضافية للبحث الذكي والتفاصيل.
+  final String description;
+  final List<String> keywords;
+  final String? imageUrl;
+  final String? imageNote;
+  final String? sourceUrl;
 
   const Shop({
     required this.name,
@@ -23,5 +25,10 @@ class Shop {
     required this.rating,
     this.lat,
     this.lng,
+    this.description = '',
+    this.keywords = const [],
+    this.imageUrl,
+    this.imageNote,
+    this.sourceUrl,
   });
 }
