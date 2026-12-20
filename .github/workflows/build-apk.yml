@@ -1,0 +1,60 @@
+name: build-apk
+
+# بيشتغل لوحده مع كل push على main، وينفع تشغله بإيدك من صفحة Actions
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      # بنعمل مجلد android هنا على السيرفر، مش محتاجين نرفعه على الريبو
+      - name: Create android folder
+        run: |
+          flutter create --platforms=android --org com.apexstudio --project-name shops_guide .
+          sed -i 's/android:label="shops_guide"/android:label="دليل المحلات"/' android/app/src/main/AndroidManifest.xml
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Build APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shops-guide-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+      # ده اللي بيخلي ملف الـ APK ينزل في صفحة Releases من غير ما تدخل على Actions
+      - name: Attach APK to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: دليل المحلات v1.0.0
+          body: APK جاهز للتركيب على تليفون أندرويد.
+          files: build/app/outputs/flutter-apk/app-release.apk
