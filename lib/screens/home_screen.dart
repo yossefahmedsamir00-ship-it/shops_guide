@@ -240,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Align(
               alignment: Alignment.centerRight,
               child: Text(
-                'عدد المحلات: ' + result.length.toString(),
+                'عدد المحلات: ${result.length}',
                 style: const TextStyle(color: Colors.grey),
               ),
             ),
@@ -292,9 +292,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: const TextStyle(fontWeight: FontWeight.w600),
             ),
             subtitle: Text(
-              (shop.description.isEmpty ? shop.category : shop.description) +
-                  '\n' +
-                  shop.address,
+              '${shop.description.isEmpty ? shop.category : shop.description}\n${shop.address}',
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
             ),
