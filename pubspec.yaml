@@ -26,3 +26,13 @@ flutter_launcher_icons:
   adaptive_icon_background: "#063D43"
   adaptive_icon_foreground: "assets/icon/shops_guide_icon.png"
   adaptive_icon_foreground_inset: 12
+  ios: true
+  image_path_ios: "assets/icon/shops_guide_icon.png"
+  remove_alpha_ios: true
+  windows:
+    generate: true
+    image_path: "assets/icon/shops_guide_icon.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "assets/icon/shops_guide_icon.png"
