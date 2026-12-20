@@ -3,11 +3,55 @@ import 'package:flutter/material.dart';
 import '../data/shops_data.dart';
 import '../models/shop.dart';
 
-// شاشة تفاصيل المحل
 class ShopDetailsScreen extends StatelessWidget {
   final Shop shop;
 
   const ShopDetailsScreen({super.key, required this.shop});
+
+  Widget _buildShopImage() {
+    final imageUrl = shop.imageUrl;
+
+    if (imageUrl == null || imageUrl.isEmpty) {
+      return _imagePlaceholder();
+    }
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: Image.network(
+        imageUrl,
+        height: 210,
+        width: double.infinity,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => _imagePlaceholder(),
+      ),
+    );
+  }
+
+  Widget _imagePlaceholder() {
+    return Container(
+      height: 170,
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.teal.shade50,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            iconForCategory(shop.category),
+            color: Colors.teal,
+            size: 52,
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'الصورة الحقيقية للفرع غير متاحة حاليًا',
+            style: TextStyle(color: Colors.black54),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +64,15 @@ class ShopDetailsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          // كارت فيه اسم المحل والقسم والتقييم
+          _buildShopImage(),
+          if (shop.imageNote != null && shop.imageNote!.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              shop.imageNote!,
+              style: const TextStyle(fontSize: 12, color: Colors.black54),
+            ),
+          ],
+          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -52,7 +104,6 @@ class ShopDetailsScreen extends StatelessWidget {
                           shop.category,
                           style: const TextStyle(color: Colors.grey),
                         ),
-                        // النجمة بتظهر بس لو عندنا تقييم حقيقي
                         if (shop.rating > 0) ...[
                           const SizedBox(height: 6),
                           Row(
@@ -63,7 +114,7 @@ class ShopDetailsScreen extends StatelessWidget {
                                 size: 18,
                               ),
                               const SizedBox(width: 4),
-                              Text('${shop.rating} من 5'),
+                              Text(shop.rating.toString() + ' من 5'),
                             ],
                           ),
                         ],
@@ -74,36 +125,105 @@ class ShopDetailsScreen extends StatelessWidget {
               ),
             ),
           ),
-
+          if (shop.description.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'الخدمات والنشاط',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(shop.description),
+                    if (shop.keywords.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: shop.keywords.take(8).map((keyword) {
+                          return Chip(
+                            label: Text(keyword),
+                            visualDensity: VisualDensity.compact,
+                          );
+                        }).toList(),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
-
-          // كارت فيه العنوان والتليفون والمواعيد
           Card(
             child: Column(
               children: [
-                buildInfoRow(Icons.location_on, 'العنوان', shop.address),
-
-                // لو عندنا إحداثيات، بنعرضها
+                _buildInfoRow(Icons.location_on, 'العنوان', shop.address),
                 if (shop.lat != null && shop.lng != null) ...[
                   const Divider(height: 1),
-                  buildInfoRow(
+                  _buildInfoRow(
                     Icons.map,
                     'الموقع على الخريطة',
-                    '${shop.lat}, ${shop.lng}',
+                    shop.lat.toString() + ', ' + shop.lng.toString(),
                   ),
                 ],
-
-                // التليفون بيظهر بس لو عندنا رقم
                 if (shop.phone.isNotEmpty) ...[
                   const Divider(height: 1),
-                  buildInfoRow(Icons.phone, 'التليفون', shop.phone),
+                  _buildInfoRow(Icons.phone, 'التليفون', shop.phone),
                 ],
-
-                // المواعيد بتظهر بس لو عندنا مواعيد
                 if (shop.hours.isNotEmpty) ...[
                   const Divider(height: 1),
-                  buildInfoRow(Icons.access_time, 'المواعيد', shop.hours),
+                  _buildInfoRow(Icons.access_time, 'المواعيد المنشورة', shop.hours),
                 ],
+              ],
+            ),
+          ),
+          if (shop.sourceUrl != null && shop.sourceUrl!.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'مصدر البيانات',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 6),
+                    SelectableText(
+                      shop.sourceUrl!,
+                      style: const TextStyle(
+                        color: Colors.teal,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.orange.shade50,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline, color: Colors.deepOrange),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'بيانات الدلائل وأرقام التليفونات والمواعيد ممكن تتغير. اتصل بالمحل قبل الزيارة للتأكد.',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                ),
               ],
             ),
           ),
@@ -112,21 +232,18 @@ class ShopDetailsScreen extends StatelessWidget {
     );
   }
 
-  // سطر واحد من سطور المعلومات
-  Widget buildInfoRow(
+  Widget _buildInfoRow(
     IconData icon,
     String title,
-    String value, {
-    VoidCallback? onTap,
-  }) {
+    String value,
+  ) {
     return ListTile(
-      onTap: onTap,
       leading: Icon(icon, color: Colors.teal),
       title: Text(
         title,
         style: const TextStyle(fontSize: 13, color: Colors.grey),
       ),
-      subtitle: Text(
+      subtitle: SelectableText(
         value,
         style: const TextStyle(fontSize: 16, color: Colors.black),
       ),
