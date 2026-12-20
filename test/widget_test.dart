@@ -22,7 +22,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('عدد المحلات: 5'), findsOneWidget);
-    expect(find.text('صيدلية سفنكس'), findsOneWidget);
+    expect(find.text('صيدلية عبد الكريم'), findsOneWidget);
   });
 
   testWidgets('البحث بوصف دش يلاقي محلات الدش حتى لو الاسم مختلف',
